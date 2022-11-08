@@ -1,0 +1,4 @@
+- 변수명,함수명: `cammelCase`
+- 상수: `SNAKE_CASE`
+- 클래스명, 컴포넌트: `PascalCase`
+- 정적 파일명: `kebab-case.svg`
