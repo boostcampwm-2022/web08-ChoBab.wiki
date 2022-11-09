@@ -19,3 +19,7 @@
 <br>
 
 ## week6
+
+<br>
+
+<a href="./test">테스트</a>
