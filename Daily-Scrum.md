@@ -22,4 +22,4 @@
 
 <br>
 
-<a href="./test/test">테스트</a>
+<a href="./test123">테스트</a>
