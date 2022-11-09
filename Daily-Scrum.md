@@ -1,25 +1,23 @@
-## week1
+## <a href="./Daily-Scrum-week1">week1</a>
 
 <br>
 
-## week2
+## <a href="./Daily-Scrum-week2">week2</a>
 
 <br>
 
-## week3
+## <a href="./Daily-Scrum-week3">week3</a>
 
 <br>
 
-## week4
+## <a href="./Daily-Scrum-week4">week4</a>
 
 <br>
 
-## week5
+## <a href="./Daily-Scrum-week5">week5</a>
 
 <br>
 
-## week6
+## <a href="./Daily-Scrum-week6">week6</a>
 
 <br>
-
-<a href="./test123">테스트</a>
