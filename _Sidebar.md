@@ -1,8 +1,8 @@
 <h2>Ground Rule</h2>
 <ul>
   <li><a href="./팀-규칙">팀 규칙</a></li>
-  <li><a href="./Coding-Convention">Coding Convention</a></li>
-  <li><a href="./Commit-Convention">Commit Convention</a></li>
+  <li><a href="./Coding-컨벤션">Coding 컨벤션</a></li>
+  <li><a href="./Commit-컨벤션">Commit 컨벤션</a></li>
   <li>Branch 전략</li>
 </ul>
 <h2>스프린트 계획</h2>
