@@ -14,7 +14,7 @@
   <li>week5</li>
   <li>week6</li>
 </ul>
-<h2><a href="./Daily-Scrum">데일리 스크럼</a></h2>
+<h2><a href="./데일리-스크럼">데일리 스크럼</a></h2>
 <h2>멘토링</h2>
 <ul>
   <li>week1</li>
