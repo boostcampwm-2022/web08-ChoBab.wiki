@@ -5,39 +5,8 @@
   <li><a href="./Commit-컨벤션">Commit 컨벤션</a></li>
   <li><a href="./Branch-전략">Branch 전략</a></li>
 </ul>
-<h2>스프린트 계획</h2>
-<ul>
-  <li>week1</li>
-  <li>week2</li>
-  <li>week3</li>
-  <li>week4</li>
-  <li>week5</li>
-  <li>week6</li>
-</ul>
+<h2><a href="./스프린트-계획">스프린트 계획</a></h2>
 <h2><a href="./데일리-스크럼">데일리 스크럼</a></h2>
-<h2>멘토링</h2>
-<ul>
-  <li>week1</li>
-  <li>week2</li>
-  <li>week3</li>
-  <li>week4</li>
-  <li>week5</li>
-  <li>week6</li>
-</ul>
-<h2>회고</h2>
-<ul>
-  <li>week1</li>
-  <li>week2</li>
-  <li>week3</li>
-  <li>week4</li>
-  <li>week5</li>
-  <li>week6</li>
-</ul>
-<h2>피어세션</h2>
-<ul>
-  <li>week1</li>
-  <li>week2</li>
-  <li>week3</li>
-  <li>week4</li>
-  <li>week5</li>
-</ul>
+<h2><a href="./멘토링">멘토링</a></h2>
+<h2><a href="./회고">회고</a></h2>
+<h2><a href="./피어세션">피어세션</a></h2>
