@@ -1,7 +1,7 @@
 <h3><a href="./Home">🏠 홈</a></h3>
 <h3>📚 프로젝트</h3>
 <ul>
-  <li><a href="https://www.figma.com/file/FCkUhi1DLOzFJeXp5RPq5I/ChoBab?node-id=0%3A1">피그마</a></li>
+  <li><a href="https://www.figma.com/file/FCkUhi1DLOzFJeXp5RPq5I/ChoBab?node-id=0%3A1">Wireframe</a></li>
   <li><a href="https://docs.google.com/spreadsheets/d/1c8aOj-1pUzqj9ROzKdTWHl1eDsfrAxro7nVoZnXrQi8/edit#gid=1918285500">Backlog</a></li>
 </ul>
 <h3>🤝 그라운드 룰</h3>
