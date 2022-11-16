@@ -3,6 +3,7 @@
 <ul>
   <li><a href="https://www.figma.com/file/FCkUhi1DLOzFJeXp5RPq5I/ChoBab?node-id=0%3A1">Wireframe</a></li>
   <li><a href="https://docs.google.com/spreadsheets/d/1c8aOj-1pUzqj9ROzKdTWHl1eDsfrAxro7nVoZnXrQi8/edit#gid=1918285500">Backlog</a></li>
+  <li><a href="./기술스택">기술 스택</li>
   <li><a href="./개발노트">개발 노트</li>
 </ul>
 <h2>🤝 그라운드 룰</h2>
