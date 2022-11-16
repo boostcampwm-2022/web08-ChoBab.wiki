@@ -12,6 +12,7 @@
   <li><a href="./Coding-컨벤션">Coding 컨벤션</a></li>
   <li><a href="./Commit-컨벤션">Commit 컨벤션</a></li>
   <li><a href="./Branch-전략">Branch 전략</a></li>
+  <li><a href="./Github-규칙">Github 규칙</a></li>
 </ul>
 <h2>📅 스프린트 계획</h2>
 <ul>
