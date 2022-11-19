@@ -27,6 +27,7 @@
         <summary>예시</summary>
         <div markdown="1">
 
+         ---
          ```
             #!/bin/sh
             #
@@ -175,6 +176,7 @@ echo 'Hello, Husky!'
 <summary>우리 프로젝트에 적용</summary>
 <div markdown="1">
 
+---
 우리 프로젝트는 package.json 과 .git 폴더가 서로 다른 위치에 존재한다. 따라서 위의 방식으로는 husky 가 작동하지 않는다. 아래는 우리 프로젝트에 husky 를 적용하는 방법이다.
 
 명령어는 root 디렉터리 (.git 이 존재)를 기준으로 한다.
