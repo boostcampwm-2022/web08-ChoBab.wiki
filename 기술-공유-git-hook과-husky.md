@@ -1,4 +1,4 @@
-## git hook
+# git hook
 
 깃 훅이란 git에 특정 이벤트가 발생했을 때 특정 스크립트를 실행되도록 하는 것을 의미한다. 
 
@@ -10,7 +10,9 @@
 
 깃 훅은 크게 클라이언트 훅과 서버 훅으로 나뉜다. 
 
-### 클라이언트 훅
+<br>
+
+## 클라이언트 훅
 
 클라이언트 훅은 종류가 정말 다양하다. 
 
@@ -113,6 +115,8 @@
     - `pre-rebase` (`git rebase` 시)
     - `post-rewrite` (`git commend —amend`, `git rebase` 시)
 
+<br>
+
 ## 서버 훅
 
 서버 훅은 push 전, 후로 발생한다. 이를 이용하면 복잡한 push 룰도 구현이 가능하다.
@@ -128,3 +132,86 @@
 - `post-receive` (`push` 완료 후 실행)
     
     해당 훅은 push 가 완료된 후 수행된다. 이를 통해 push 시 자동으로 이메일을 보내는 등의 작업을 할 수 있다.
+
+<br><br>
+
+# Husky를 통한 git hook 적용
+git hook 을 사용하는데 `husky` 를 이용하면 협업에 있어 굉장히 편하게 git hook을 강제할 수 있다. `.git/hooks` 경로 내부에서 관리되는 git hook 은 repo를 통해 다른 사용자와 공유할 수 없는데, `husky`를 이용하면 이를 간단히 해결할 수 있다.
+
+다음 명령어를 실행하여 husky의 설치와 설정을 수행한다.
+
+```bash
+npx husky-init -y && npm install
+```
+
+위 명령어를 수행하면 생성되는 `.husky/pre-commit` 파일은 다음과 같다. 
+
+```
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+npm test
+```
+
+이 때 `npm test` 는 `husky` 가 자동으로 추가한 명령어이다. 이 후 git hook 을 추가하기 위해 다음의 명령어를 수행한다.
+
+```bash
+npx husky add .husky/pre-commit "echo 'Hello, Husky!'"
+```
+
+그 후 `.husky/pre-commit` 파일에 들어가면 다음과 같이 수정되어 있다.
+
+```
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+npm test
+echo 'Hello, Husky!'
+```
+
+이제 commit 을 발생시키면 위 로직이 실행된다. 다만, 초기 `package.json`의 `npm test` scripts는 `exit 1` 이 수행되기 때문에, `echo` 문이 실행되지 않고 곧바로 커밋이 반려된다.
+
+<details>
+<summary>우리 프로젝트에 적용</summary>
+<div markdown="1">
+
+우리 프로젝트는 package.json 과 .git 폴더가 서로 다른 위치에 존재한다. 따라서 위의 방식으로는 husky 가 작동하지 않는다. 아래는 우리 프로젝트에 husky 를 적용하는 방법이다.
+
+명령어는 root 디렉터리 (.git 이 존재)를 기준으로 한다.
+
+```bash
+cd server && npm install -D husky
+# 디렉터리는 server or client 중 원하는 곳으로 선택.
+# 여기에서는 빌드 시 문제가 발생할 수도 있을 것 같다는 개인의 판단에 따라 server에 설치
+# 선택된 디렉터리에 husky 가 설치됨
+```
+
+```bash
+cd .. && npx husky install server/.husky
+# 해당 코드가 실행될 때 현재 디렉터리는 /server 이다.
+```
+
+그 후 `/server/package.json` 에 다음을 추가
+
+```json
+{
+  "scripts": {
+    ...,
+    "prepare": "cd .. && husky install server/.husky"
+  }
+}
+```
+
+그 후 git hook 추가
+
+```bash
+npx husky add .husky/pre-commit "cd server && npm test && cd .."
+npx husky add .husky/pre-commit "cd client && npm test" 
+```
+
+이제 커밋 수행 시 먼저 `/server` 디렉터리와 `/client` 디렉터리에서 `npm test` 를 수행한다. 만약 이 때 0이 아닌 값이 반환될 경우, 커밋은 반려된다.
+
+또한 위 설정은 최초 개발자만 수행하면 되며, 해당 코드가 포함된 브랜치를 클론할 시엔, 그저 `npm i` 만 해주어도 위 깃 훅이 작동한다.
+
+</div>
+</details>
