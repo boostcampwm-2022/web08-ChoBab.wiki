@@ -217,3 +217,137 @@ npx husky add .husky/pre-commit "cd client && npm test"
 
 </div>
 </details>
+
+<br><br>
+
+# Husky & Lint-staged 를 통한 lint 적용 자동화
+lint-staged 는 현재 스테이징 된 코드에 대해 lint 를 적용해주는 툴이다. 이와 husky를 이용하면 커밋 시 자동으로 eslint —fix 가 실행되도록 할 수 있다. 
+
+다음 명령어를 입력하여 husky와 lint-staged를 설치해준다. 명령어를 수행하기 전에 eslint, prettier가 설치되어 있어야한다.
+
+```bash
+npx mrm@2 lint-staged
+```
+
+해당 명령어를 사용하면 자동으로 husky와 lint-staged의 초기 설정을 수행해준다. 
+
+이후 package.json 을 보면 다음과 같이 수정되어 있다.
+
+```json
+{
+	"scripts": {
+    ...,
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.js": 
+      "eslint --cache --fix"
+  }
+}
+```
+
+이중 lint-staged 는 `.js` 파일에 대해 `eslint —cache —fix` 를 진행한다는 뜻이다.
+
+또한 `.husky/pre-commit` 에 가보면 다음과 같이 파일이 작성되어 있다.
+
+```json
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+npx lint-staged
+```
+
+즉, 이는 커밋이 될 때마다 `npx lint-staged` ↔ `eslint —cache —fix` 를 수행한다는 것이다. 이 때 lint 에서 에러가 발생하면 커밋은 반려된다.
+
+<details>
+<summary>우리 프로젝트에 husky + lint-staged 적용</summary>
+<div markdown="1">
+
+---
+
+우선 우리 프로젝트는 .git 과 package.json 의 경로가 다르기 때문에 npx mrm@2 lint-staged 를 통한 자동 설정이 불가능하다. 따라서 먼저 아래를 참고하여 husky 세팅을 해준다.
+
+<details>
+<summary>Web 08에 husky 적용</summary>
+<div markdown="1">
+
+---
+우리 프로젝트는 package.json 과 .git 폴더가 서로 다른 위치에 존재한다. 따라서 위의 방식으로는 husky 가 작동하지 않는다. 아래는 우리 프로젝트에 husky 를 적용하는 방법이다.
+
+명령어는 root 디렉터리 (.git 이 존재)를 기준으로 한다.
+
+```bash
+cd server && npm install -D husky
+# 디렉터리는 server or client 중 원하는 곳으로 선택.
+# 여기에서는 빌드 시 문제가 발생할 수도 있을 것 같다는 개인의 판단에 따라 server에 설치
+# 선택된 디렉터리에 husky 가 설치됨
+```
+
+```bash
+cd .. && npx husky install server/.husky
+# 해당 코드가 실행될 때 현재 디렉터리는 /server 이다.
+```
+
+그 후 `/server/package.json` 에 다음을 추가
+
+```json
+{
+  "scripts": {
+    ...,
+    "prepare": "cd .. && husky install server/.husky"
+  }
+}
+```
+
+그 후 git hook 추가
+
+```bash
+npx husky add .husky/pre-commit "cd server && npm test && cd .."
+npx husky add .husky/pre-commit "cd client && npm test" 
+```
+
+이제 커밋 수행 시 먼저 `/server` 디렉터리와 `/client` 디렉터리에서 `npm test` 를 수행한다. 만약 이 때 0이 아닌 값이 반환될 경우, 커밋은 반려된다.
+
+또한 위 설정은 최초 개발자만 수행하면 되며, 해당 코드가 포함된 브랜치를 클론할 시엔, 그저 `npm i` 만 해주어도 위 깃 훅이 작동한다.
+---
+
+</div>
+</details>
+
+프로젝트에 `husky` 세팅이 완료되면, 이제 `lint-staged` 를 설치해야한다. 그전에 먼저 `/server` , `/client` 각 디렉터리에 `eslint` 와 `prettier` 설정을 완료해야 한다. 설정이 완료 되었다면, 이제 `/server`, `/client` 경로에 모두 다음의 과정을 수행한다. 
+
+- `lint-staged` 설치
+    
+    ```bash
+    npm i -D lint-staged
+    ```
+    
+- `package.json` 내 `lint-staged` 명령어 설정
+    
+    ```json
+    {
+      ...,
+    	"lint-staged": {
+        "*.{ts,tsx}": [
+          "eslint --cache --fix",
+          "git add"
+        ]
+      }
+    }
+    ```
+    
+- `./husky/pre-commit` 내 다음과 같이 작성
+    
+    ```json
+    #!/usr/bin/env sh
+    . "$(dirname -- "$0")/_/husky.sh"
+    
+    cd client && echo 'Hello, client' && npx lint-staged && cd ..
+    cd server && echo 'Hello, server' && npx lint-staged && cd ..
+    ```
+    
+
+여기까지 설정이 완료되면, 이제부터 `commit` 명령어 실행 시 `eslint` 가 작동하며, fix 할 수 있는 오류들은 알아서 fix 후 커밋에 포함시킨다. 알아서 fix 할 수 없는 오류들이 있을 때는 커밋을 반려하게 된다.
+
+</div>
+</details>
