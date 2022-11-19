@@ -172,8 +172,9 @@ echo 'Hello, Husky!'
 
 이제 commit 을 발생시키면 위 로직이 실행된다. 다만, 초기 `package.json`의 `npm test` scripts는 `exit 1` 이 수행되기 때문에, `echo` 문이 실행되지 않고 곧바로 커밋이 반려된다.
 
+최종 목표가 `husky` 와 더불어 `lint-staged` 까지 적용시키는 것이라면 굳이 바로 아래의 토글을 열람할 필요 없음 
 <details>
-<summary>우리 프로젝트에 적용(다만 최종 목표가 `husky`와 더불어 `lint-staged`까지 적용시키는 것이라면 바로 아래로 넘어갈 것)</summary>
+<summary>우리 프로젝트에 적용</summary>
 <div markdown="1">
 
 ---
