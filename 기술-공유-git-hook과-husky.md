@@ -79,7 +79,7 @@
             exec git diff-index --check --cached $against --
         ```
             
-        위 파일은 기본적으로 추가되어 있는 `pre-commit.sample` 파일이다. 해당 파일에는 staging 된 파일 중 파일 명이 Ascii 문자로 이루어진 파일이 존재할 경우 커밋을 반려하는 로직이 포함되어 있다. 이를 테스트하기 위해 파일명을 `pre-commit.sample` → `pre-commit` 로 수정하자.
+        위 파일은 기본적으로 추가되어 있는 `pre-commit.sample` 파일이다. 해당 파일에는 staging 된 파일 중 파일 명이 Ascii 문자로 이루어지지 않은 파일이 존재할 경우 커밋을 반려하는 로직이 포함되어 있다. 이를 테스트하기 위해 파일명을 `pre-commit.sample` → `pre-commit` 로 수정하자.
             
             
         <img src="https://user-images.githubusercontent.com/89074053/202849323-082a329c-d096-4722-b89f-d3b116a1b111.png" height="300">
