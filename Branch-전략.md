@@ -6,10 +6,10 @@
 
 ```
 feature: 기능
-develop: 개발
+dev: 개발
 release: 배포 준비
 hotfix: 배포 후 버그 수정
-master(production): 배포 
+prod(master): 배포 
 ```
 
 ## 브랜치 명
