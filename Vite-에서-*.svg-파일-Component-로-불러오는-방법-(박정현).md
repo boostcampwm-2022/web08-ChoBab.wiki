@@ -1,0 +1,2 @@
+- vite-plugin-svgr
+  - typescript 관련 설정 필요
