@@ -4,6 +4,7 @@
 - 상수: `SNAKE_CASE`
 - 클래스명, 컴포넌트명: `PascalCase`
 - 정적 파일명: `kebab-case.svg`
+- 타입: `~Type`(suffix)
 
 ### 경로
 - 기본적으로 절대 경로를 사용한다.
