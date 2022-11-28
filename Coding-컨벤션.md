@@ -11,6 +11,13 @@
 - Path alias는 `src` 폴더를 기준으로 1 depth 아래의 폴더에 지정한다.
 - 상대 경로의 사용은 같은 폴더 안에 있는 파일끼리만 사용이 가능하다. 
 
+<br/>
+
+## TypeScript
+
+- interface: suffix 로 `Type` 을 붙인다.
+- type, interface: PascalCase 를 따른다.
+
 <br>
 
 ## 프론트엔드
