@@ -5,7 +5,7 @@
   <li><a href="https://docs.google.com/spreadsheets/d/1c8aOj-1pUzqj9ROzKdTWHl1eDsfrAxro7nVoZnXrQi8/edit#gid=1918285500">Backlog</a></li>
   <li><a href="https://docs.google.com/spreadsheets/d/1c8aOj-1pUzqj9ROzKdTWHl1eDsfrAxro7nVoZnXrQi8/edit#gid=112646369">WBS</a></li>
   <li><a href="./기술스택">기술 스택</li>
-  <li><a href="./개발노트">개발 노트</li>
+  <li><a href="https://delicious-guys.notion.site/154eb57a519542c58db3e4281f25bb80">개발 노트</li>
 </ul>
 <h2>🤝 그라운드 룰</h2>
 <ul>
