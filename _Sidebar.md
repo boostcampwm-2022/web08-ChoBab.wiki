@@ -1,4 +1,4 @@
-<h3><a href="./Home">🏠 홈</a></h3>
+<h3><a href="./">🏠 홈</a></h3>
 <h2>📚 프로젝트</h2>
 <ul>
   <li><a href="https://www.figma.com/file/FCkUhi1DLOzFJeXp5RPq5I/ChoBab?node-id=0%3A1">Wireframe</a></li>
