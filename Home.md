@@ -26,3 +26,6 @@
 <br>
 
 ## 기술 스택
+
+![image](https://user-images.githubusercontent.com/44913775/207858328-db994ca4-20a8-42ab-915b-3ec8663023c4.png)
+
