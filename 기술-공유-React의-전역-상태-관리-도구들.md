@@ -3,7 +3,6 @@
 
 고려 대상은 `Redux`, `Recoil`, `Zustand`, `Jotai`, `MobX` 입니다. (+⍺ `Context API`)
 
-.. 작성 중 ..
 ## 1. Redux
 - 장점
   - Flux 패턴으로, 구조가 명확함 -> 데이터 플로우 예측이 쉬움
