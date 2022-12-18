@@ -1,7 +1,7 @@
 프로젝트에서 사용할 전역 상태 관리 도구를 결정하기 위해, <br>
 주요 전역 상태 관리 도구들의 특징을 조사 및 비교하였습니다.
 
-고려 대상은 `Redux`, `Recoil`, `Zustand`, `Jotai`, `MobX`, (+⍺ `Context API`) 였으며,
+고려 대상은 `Redux`, `Recoil`, `Zustand`, `Jotai`, `MobX`, (+⍺ `Context API`) 였으며, <br>
 최종적으로 `Zustand`를 선택하였습니다.
 
 ## 1. Redux
